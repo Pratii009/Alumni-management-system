@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alumni Connect</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <nav>
+    <h1>Alumni Connect</h1>
+    <ul>
+       <li onclick="showSection('home')">Home</li>
+      <li onclick="showSection('about')">About</li>
+      <li onclick="showSection('gallery')">Gallery</li>
+      <li onclick="showSection('alumniList')">Alumni</li>
+      <li onclick="showSection('events')">Events</li>
+      <li onclick="showSection('login')">Login/Register</li>
+      <li onclick="showSection('opportunities')">Opportunities</li>
+        <li onclick="showSection('profile')">Profile</li>
+    </ul>
+  </nav>
+
+  <main>
+   <section id="home">
+  <div class="slider">
+    <div class="slides">
+      <img src="clg1.jpg" class="slide" />
+      <img src="clg2.jpg" class="slide" />
+      <img src="" class="slide" />
+      <img src="" class="slide" />
+    </div>
+    <div class="overlay-text">
+      <h2>Welcome to Alumni Connect</h2>
+      <p>Bridging Students and Alumni Together</p>
+    </div>
+  </div>
+</section>
+    <section id="about"><h2>About This Platform</h2><p>Connecting students and alumni for career growth.</p></section>
+<form action="add_image.php" method="post">
+
+   <section id="gallery" class="hidden">
+      <h2>Gallery</h2>
+      <div id="galleryImages">
+        <img src="clg1.jpg">
+         <img src="clg2.jpg">
+          <img src="clg1.jpg">
+           <img src="clg1.jpg">
+      </div>
+      
+      <div id="galleryUpload" class="hidden">
+        <input type="file" id="uploadPhoto">
+        <button onclick="addPhoto()">Upload Photo</button>
+      </div>
+    </section>
+</form>
+   
+
+    <section id="alumniList" class="hidden">
+  <h2>Our Alumni</h2>
+  <div id="alumniCards" class="alumni-cards">
+     <div id="alumniCards" class="alumni-cards">
+       <b>Seema hengde</b> 
+     <b>Email:</b>seema1818@gmail.com
+     <b>Course:</b> B.tech E&TC
+     <b>Year of Passing:</b>2020
+     <b>Current Job:</b>Senior  System Developer at TATA consulting services
+     </div>
+    
+
+     
+     
+
+  </div>
+</section>
+
+<form action="add_event.php" method="post">
+
+  <section id="events" class="hidden">
+      <h2>Events</h2>
+      <div id="eventList"></div>
+    </section>
+</form>
+    
+   
+  
+
+      <section id="login" class="hidden">
+  <h2 id="formTitle">Login</h2>
+  <form method="post" action="register.php">
+    <input type="hidden" id="formAction" name="action" value="login">
+
+    <input type="text" id="email" name="email" placeholder="Email" required>
+    <input type="password" id="password" name="password" placeholder="Password" required>
+
+    <input type="text" id="name" name="name" placeholder="Name" class="hidden">
+
+    <select id="role" name="role" required>
+      <option value="admin">Admin</option>
+      <option value="student">Student</option>
+      <option value="alumni">Alumni</option>
+    </select>
+
+    <div id="alumniExtraFields" class="hidden">
+      <input type="text" id="course" name="course" placeholder="Course of Education">
+      <input type="text" id="year" name="year" placeholder="Year of Passing">
+      <input type="text" id="job" name="job" placeholder="Current Job">
+    </div>
+
+   <!-- <button type="button" onclick="handleAuth()">Submit</button> -->
+<button type="submit" onclick="handleAuth()">Submit</button>
+    <p><a href="#" onclick="toggleForm()">Switch to Register/Login</a></p>
+    <p id="authMsg"></p>
+  </form>
+</section> 
+
+    <section id="login" class="hidden">
+      <h2 id="formTitle">Login</h2>
+      <input type="hidden" id="formAction" name="action" value="login">
+      <select id="role" name="role">
+        <option value="admin">Admin</option>
+        <option value="student">Student</option>
+        <option value="alumni">Alumni</option>
+      </select>
+
+      <div id="alumniExtraFields" class="hidden">
+  <input type="text" id="course" name="course" placeholder="Course of Education">
+  <input type="text" id="year" name="year" placeholder="Year of Passing">
+  <input type="text" id="job" name="job" placeholder="Current Job">
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const roleSelect = document.getElementById("role");
+  roleSelect.addEventListener("change", () => {
+    const alumniFields = document.getElementById("alumniExtraFields");
+    alumniFields.classList.toggle("hidden", roleSelect.value !== "alumni");
+  });
+});
+</script>
+      <input type="hidden" name="action" value="register">
+      <input type="text" id="email" name="email" placeholder="Email">
+      <input type="password" id="password" name="password" placeholder="Password">
+      <input type="text" id="name" name="name" placeholder="Name" class="hidden">
+
+
+      <button type="button" onclick="handleAuth()">Submit</button>
+
+      <p><a href="#" onclick="toggleForm()">Switch to Register/Login</a></p>
+      <p id="authMsg"></p>
+    </section> 
+    </form>
+
+    <section id="adminPanel" class="hidden">
+      <h2>Admin Dashboard</h2>
+      <div>
+        <h3>Add Admin</h3>
+        <input type="text" id="adminEmail" placeholder="Email">
+        <button onclick="addAdmin()">Add Admin</button>
+      </div>
+      <div>
+        <h3>Create Event</h3>
+        <input type="text" id="eventTitle" placeholder="Event Title">
+        <input type="date" id="eventDate">
+        <button onclick="addEvent()">Add Event</button>
+      </div>
+    </section>
+
+    <section id="alumniPosts" class="hidden">
+      <h2>Job Posts</h2>
+      <textarea id="jobPost" placeholder="Share a job opportunity..."></textarea>
+      <button onclick="addPost()">Post</button>
+      <div id="postList"></div>
+    </section>
+
+    <form action="add_opportunities.php" method="post">
+      <section id="opportunities" class="hidden">
+       <h2>Job Opportunities</h2>
+       <div id="opportunityList"></div>
+
+    </section>
+
+    </form>
+
+    <form action="profile.php" method="post">
+
+      <section id="profile" class="hidden">
+      <h2>Your Profile</h2>
+      <input type="text" id="profileName">
+      <input type="email" id="profileEmail">
+      <button onclick="saveProfile()">Save</button>
+    </section>
+    </form>
+    
+  </main>
+
+
+<script src="script.js"></script>
+
+ 
+</body>
+</html> 
+
+
+
+
